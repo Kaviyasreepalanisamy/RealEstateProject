@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Property Management">
+        <div class="container">
+
+            <template for:each={properties} for:item="prop">
+                <div key={prop.Id} class="card">
+
+                    <img src={prop.imageUrl} alt="Property Image" class="property-img"/>
+
+                    <div class="details">
+                        <h2>{prop.Name}</h2>
+                        <p><b>City:</b> {prop.City}</p>
+                        <p><b>Status:</b> {prop.Status}</p>
+                        <p><b>Rent:</b> ₹{prop.Rent}</p>
+                        <p>{prop.Description}</p>
+                        <lightning-button label="View" data-id={prop.Id} onclick={viewProperty}></lightning-button>
+                    </div>
+
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
